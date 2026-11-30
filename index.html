@@ -3642,7 +3642,25 @@
 <!-- Your JavaScript -->
 <script src="script.js"></script>
 
+<!-- Google Ads Contact Conversion Tracking -->
 
+<script>
+document.addEventListener("click", function(e) {
+
+    const link = e.target.closest(
+        'a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com/"]'
+    );
+
+    if (link && typeof gtag === "function") {
+
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18596742538/uvbuCI3B678dElqLz6NF'
+        });
+
+    }
+
+}, true);
+</script>
 <!-- ========================================= -->
 <!-- HEADER END -->
 <!-- ========================================= --></body>
