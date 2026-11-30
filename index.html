@@ -381,7 +381,39 @@
     "inLanguage": "en-IN"
   }
   </script>
+<!-- Google Tag Manager -->
+<script>
+(function(w,d,s,l,i){
+    w[l]=w[l]||[];
+    w[l].push({
+        'gtm.start': new Date().getTime(),
+        event:'gtm.js'
+    });
+    var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),
+        dl=l!='dataLayer'?'&l='+l:'';
+    j.async=true;
+    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PTKZFRDZ');
+</script>
+<!-- End Google Tag Manager -->
 
+
+<!-- Google Ads Tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18596742538"></script>
+
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'AW-18596742538');
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PTKZFRDZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1366,8 +1398,7 @@
             </a> -->
             
 <a href="tel:9591222171"
-   class="call-btn"
-   onclick="return gtag_report_conversion('tel:9591222171');">
+   class="call-btn">
 
     <i class="fa-solid fa-phone"></i>
     Call Now
@@ -3644,22 +3675,71 @@
 
 <!-- Google Ads Contact Conversion Tracking -->
 
+<!-- =========================================
+     GOOGLE ADS CONTACT CONVERSION TRACKING
+========================================== -->
+
 <script>
+
 document.addEventListener("click", function(e) {
 
     const link = e.target.closest(
-        'a[href^="tel:"], a[href*="wa.me/"], a[href*="api.whatsapp.com/"]'
+        'a[href^="tel:"], ' +
+        'a[href*="wa.me/"], ' +
+        'a[href*="api.whatsapp.com/"], ' +
+        'a[href*="web.whatsapp.com/"]'
     );
 
-    if (link && typeof gtag === "function") {
+    if (!link) return;
+
+    if (typeof gtag !== "function") return;
+
+    const url = link.href;
+
+    const openNewTab = link.target === "_blank";
+
+    // Track WhatsApp links opening in a new tab
+
+    if (openNewTab) {
 
         gtag('event', 'conversion', {
             'send_to': 'AW-18596742538/uvbuCI3B678dElqLz6NF'
         });
 
+        return;
     }
 
+    e.preventDefault();
+
+    let completed = false;
+
+    function openContact() {
+
+        if (completed) return;
+
+        completed = true;
+
+        window.location.href = url;
+    }
+
+    // Send Google Ads conversion event
+
+    gtag('event', 'conversion', {
+
+        'send_to': 'AW-18596742538/uvbuCI3B678dElqLz6NF',
+
+        'event_callback': openContact,
+
+        'event_timeout': 1000
+
+    });
+
+    // Backup in case Google Ads does not respond
+
+    setTimeout(openContact, 1200);
+
 }, true);
+
 </script>
 <!-- ========================================= -->
 <!-- HEADER END -->
