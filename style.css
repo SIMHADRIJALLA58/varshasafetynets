@@ -8804,3 +8804,194 @@ p b {
         line-height: 1.8 !important;
     }
 }
+
+
+
+/* ======================================
+   VARSHA NAVBAR LOGO AND PHONE NUMBER
+====================================== */
+
+.logo-text {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 15px;
+    min-width: 0;
+}
+
+/* Brand Name */
+
+.logo-text .logo-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.logo-text .logo-brand h2 {
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1;
+    letter-spacing: 0.5px;
+}
+
+.logo-text .logo-brand span {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #174a75;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Navbar Phone Number */
+
+.logo-text .logo-phone {
+    display: inline-flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    margin: 0;
+    border-left: 1px solid rgba(23, 74, 117, 0.25);
+    color: #174a75;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.logo-text .logo-phone span {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: #174a75;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+/* Ringing Phone Icon */
+
+.logo-text .logo-phone i {
+    display: inline-block;
+    font-size: 17px;
+    color: #174a75;
+    transform-origin: center;
+    animation: varshaPhoneRing 1.5s infinite;
+}
+
+.logo-text .logo-phone:hover span,
+.logo-text .logo-phone:hover i {
+    color: #e32636;
+}
+
+/* Phone Ring Animation */
+
+@keyframes varshaPhoneRing {
+
+    0%, 50%, 100% {
+        transform: rotate(0deg);
+    }
+
+    10%, 30% {
+        transform: rotate(-20deg);
+    }
+
+    20%, 40% {
+        transform: rotate(20deg);
+    }
+}
+
+/* ======================================
+   MOBILE VIEW
+====================================== */
+
+@media (max-width: 768px) {
+
+    .logo-text {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .logo-text .logo-brand {
+        gap: 3px;
+    }
+
+    .logo-text .logo-brand h2 {
+        font-size: 22px;
+        letter-spacing: 0;
+    }
+
+    .logo-text .logo-brand span {
+        font-size: 9px;
+        letter-spacing: 1.8px;
+    }
+
+    .logo-text .logo-phone {
+        padding: 5px 0 5px 8px;
+        gap: 5px;
+        margin: 0;
+    }
+
+    .logo-text .logo-phone span {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0;
+    }
+
+    .logo-text .logo-phone i {
+        font-size: 13px;
+    }
+}
+
+/* ======================================
+   EXTRA SMALL MOBILE SCREENS
+====================================== */
+
+@media (max-width: 360px) {
+
+    .logo-text {
+        gap: 5px;
+    }
+
+    .logo-text .logo-brand h2 {
+        font-size: 19px;
+    }
+
+    .logo-text .logo-brand span {
+        font-size: 8px;
+        letter-spacing: 1.4px;
+    }
+
+    .logo-text .logo-phone {
+        gap: 3px;
+        padding-left: 5px;
+    }
+
+    .logo-text .logo-phone span {
+        font-size: 12px;
+    }
+
+    .logo-text .logo-phone i {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .logo-text .logo-phone i {
+        animation: none;
+    }
+}
