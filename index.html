@@ -420,6 +420,28 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- Google Ads Contact Conversion Tracking -->
+<script>
+    document.addEventListener("click", function(event) {
+
+        const link = event.target.closest("a");
+
+        if (!link) return;
+
+        const href = link.getAttribute("href") || "";
+
+        if (
+            href.startsWith("tel:") ||
+            href.includes("wa.me/") ||
+            href.includes("api.whatsapp.com/")
+        ) {
+            gtag('event', 'conversion', {
+                'send_to': 'AW-18596742538/uvbuCI3B678dElqLz6NF'
+            });
+        }
+
+    });
+</script>
 </head>
 <body>
     <!-- ========================================= -->
