@@ -322,7 +322,36 @@
         }, true);
 
     </script>
+<!-- Google Ads Submit Lead Form Conversion Tracking -->
 
+<script>
+
+    document.addEventListener("submit", function(event) {
+
+        const form = event.target;
+
+        if (
+            form.id === "lasyaWhatsAppForm" ||
+            form.id === "varshaSimpleForm"
+        ) {
+
+            if (typeof gtag === "function") {
+
+                gtag('event', 'conversion', {
+
+                    'send_to': 'AW-18596742538/-u7BCK_4mM4dEIqLz6NF'
+
+                });
+
+                console.log("Lead Form Conversion Triggered");
+
+            }
+
+        }
+
+    }, true);
+
+</script>
 </head>
 <body>
 <!-- ========================================= -->

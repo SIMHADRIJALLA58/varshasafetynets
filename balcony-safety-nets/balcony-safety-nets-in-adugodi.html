@@ -468,7 +468,124 @@
   }
   </script>
 
+ <script>
+        (function(w,d,s,l,i){
 
+            w[l] = w[l] || [];
+
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+
+            j.async = true;
+
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+
+            f.parentNode.insertBefore(j,f);
+
+        })(window,document,'script','dataLayer','GTM-PTKZFRDZ');
+    </script>
+
+    <!-- End Google Tag Manager -->
+
+
+    <!-- =========================================
+         GOOGLE ADS GLOBAL SITE TAG
+    ========================================== -->
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18596742538"></script>
+
+    <script>
+
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'AW-18596742538');
+
+    </script>
+
+
+    <!-- =========================================
+         GOOGLE ADS CONTACT CONVERSION TRACKING
+    ========================================== -->
+
+    <script>
+
+        document.addEventListener("click", function(event) {
+
+            const link = event.target.closest("a");
+
+            if (!link) return;
+
+            const href = (link.getAttribute("href") || "").toLowerCase();
+
+            if (
+
+                href.startsWith("tel:") ||
+
+                href.includes("wa.me/") ||
+
+                href.includes("api.whatsapp.com/") ||
+
+                href.includes("web.whatsapp.com/") ||
+
+                href.startsWith("whatsapp:")
+
+            ) {
+
+                gtag('event', 'conversion', {
+
+                    'send_to': 'AW-18596742538/uvbuCI3B678dEIqLz6NF'
+
+                });
+
+                console.log("Google Ads Contact Conversion Triggered");
+
+            }
+
+        }, true);
+
+    </script>
+<!-- Google Ads Submit Lead Form Conversion Tracking -->
+
+<script>
+
+    document.addEventListener("submit", function(event) {
+
+        const form = event.target;
+
+        if (
+            form.id === "lasyaWhatsAppForm" ||
+            form.id === "varshaSimpleForm"
+        ) {
+
+            if (typeof gtag === "function") {
+
+                gtag('event', 'conversion', {
+
+                    'send_to': 'AW-18596742538/-u7BCK_4mM4dEIqLz6NF'
+
+                });
+
+                console.log("Lead Form Conversion Triggered");
+
+            }
+
+        }
+
+    }, true);
+
+</script>
 </head>
 <body>
     <!-- ========================================= -->
